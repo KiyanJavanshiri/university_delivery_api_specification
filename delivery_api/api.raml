@@ -1,0 +1,140 @@
+#%RAML 1.0
+title: Delivery Service API
+version: v1
+baseUri: https://api.delivery-system.com/{version}
+
+mediaType: application/json
+
+uses:
+  types: types/
+  traits: traits/
+  resourceTypes: resourceTypes/
+  securitySchemes: securitySchemes/
+
+securitySchemes:
+  jwt: !include securitySchemes/jwt.raml
+
+securedBy: [ jwt ]
+
+/users:
+  type: resourceTypes.collection
+  get:
+    is: [ traits.pageable ]
+    responses:
+      200:
+        body:
+          application/json:
+            type: types.User[]
+  post:
+    body:
+      application/json:
+        type: types.User
+    responses:
+      201:
+        body:
+          application/json:
+            type: types.User
+
+  /{id}:
+    uriParameters:
+      id:
+        type: integer
+    get:
+      responses:
+        200:
+          body:
+            application/json:
+              type: types.User
+        404:
+          body:
+            application/json:
+              type: types.ErrorResponse
+    put:
+      body:
+        application/json:
+          type: types.User
+      responses:
+        200:
+          body:
+            application/json:
+              type: types.User
+    delete:
+      responses:
+        204:
+
+/orders:
+  type: resourceTypes.collection
+  get:
+    is: [ traits.pageable ]
+    responses:
+      200:
+        body:
+          application/json:
+            type: types.Order[]
+  post:
+    body:
+      application/json:
+        type: types.Order
+    responses:
+      201:
+        body:
+          application/json:
+            type: types.Order
+
+  /{id}:
+    uriParameters:
+      id:
+        type: integer
+    get:
+      responses:
+        200:
+          body:
+            application/json:
+              type: types.Order
+    put:
+      body:
+        application/json:
+          type: types.Order
+      responses:
+        200:
+          body:
+            application/json:
+              type: types.Order
+
+  /{id}/status:
+    patch:
+      body:
+        application/json:
+          properties:
+            status: string
+      responses:
+        200:
+          body:
+            application/json:
+              type: types.Order
+
+/couriers:
+  type: resourceTypes.collection
+  get:
+    responses:
+      200:
+        body:
+          application/json:
+            type: types.Courier[]
+  post:
+    body:
+      application/json:
+        type: types.Courier
+    responses:
+      201:
+        body:
+          application/json:
+            type: types.Courier
+
+  /{id}:
+    get:
+      responses:
+        200:
+          body:
+            application/json:
+              type: types.Courier

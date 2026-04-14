@@ -1,0 +1,24 @@
+#%RAML 1.0 SecurityScheme
+type: x-custom
+displayName: JWT Authentication
+
+describedBy:
+  headers:
+    Authorization:
+      description: |
+        JWT token in format: Bearer <token>
+      type: string
+      required: true
+
+  responses:
+    401:
+      description: Invalid or missing token
+      body:
+        application/json:
+          type: types.ErrorResponse
+
+    403:
+      description: Access forbidden (insufficient permissions)
+      body:
+        application/json:
+          type: types.ErrorResponse

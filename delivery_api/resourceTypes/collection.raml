@@ -1,0 +1,23 @@
+#%RAML 1.0 ResourceType
+
+usage: Collection of items supporting CRUD operations
+
+get:
+  description: Get list of <<resourcePathName>>
+  is: [ traits.pageable ]
+  responses:
+    200:
+      body:
+        application/json:
+          type: <<itemType>>[]
+
+post:
+  description: Create new <<resourcePathName | !singularize>>
+  body:
+    application/json:
+      type: <<itemType>>
+  responses:
+    201:
+      body:
+        application/json:
+          type: <<itemType>>
